@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixaCar-X | Remote Control</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='KeyBoardDesign.css') }}" />
+</head>
+<body>
+
+<header class="box">
+    <div>[ PixaCar-X / Remote Control ]</div>
+    <div id="status">[ STATUS: CONNECTED ]</div>
+</header>
+
+<main>
+
+    <div class="left-panel">
+
+        <!-- Video stream -->
+        <div class="video-area box">
+          <img src=/video alt="Camera not loaded">
+        </div>
+
+        <div class="telemetry-area">
+            <div class="telemetry-box box">
+                <span>DIRECTION</span>
+                <span class="telemetry-value" id="direction">{{ direction }}°</span>
+            </div>
+            <div class="telemetry-box box">
+                <span>POWER</span>
+                <span class="telemetry-value" id="power">{{ power }}%</span>
+            </div>
+            <div class="telemetry-box box">
+                <span>PAN ANGLE</span>
+                <span class="telemetry-value" id="pan">{{ cam_pan }}°</span>
+            </div>
+            <div class="telemetry-box box">
+            <span>TILT ANGLE</span>
+            <span class="telemetry-value" id="tilt">{{ cam_tilt }}°</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="right-panel">
+
+        <!-- DRIVE CONTROLS -->
+        <div class="box">
+            <div class="panel-title">[ DRIVE CONTROLS ]</div>
+            <div class="controls-container">
+                <div class="keyboard-layout">
+                    <div class="empty"></div>
+                    <button onclick="send('w')" title="Forward">[▲]</button>
+                    <div class="empty"></div>
+
+                    <button onclick="send('a')" title="Left">[◀]</button>
+                    <button onclick="send('s')" title="Reverse">[▼]</button>
+                    <button onclick="send('d')" title="Right">[▶]</button>
+
+                    <button onclick="send('q')" title="P.UP">[UP]</button>
+                    <button onclick="send('f')" title="STOP">[STOP]</button>
+                    <button onclick="send('e')" title="P.DOWN">[DOWN]</button>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="box">
+            <div class="panel-title">[ CAMERA CONTROLS (SERVOS) ]</div>
+            <div class="controls-container">
+                <div class="keyboard-layout">
+                    <div class="empty"></div>
+                    <button onclick="send('i')" title="TILT UP">[▲]</button>
+                    <div class="empty"></div>
+
+                    <button onclick="send('j')" title="PAN LEFT">[◀]</button>
+                    <button onclick="send('k')" title="TILT DOWN">[▼]</button>
+                    <button onclick="send('l')" title="PAN RIGHT">[▶]</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+<footer class="box">
+    <div>[ IP: {{ ip }} ]</div>
+    <div>[ KEYBOARD CONTROL ACTIVE ]</div>
+</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

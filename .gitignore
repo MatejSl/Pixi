@@ -1,0 +1,8 @@
+.venv/
+.idea/
+Trash/
+__pycache__/
+*.pyc
+.lgd-nfy0
+# Project exclude paths
+/web_test.py
